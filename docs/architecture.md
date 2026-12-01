@@ -32,7 +32,7 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 - Logic tier decision: Keep request validation and domain behavior in the service layer, with routes returning the documented response shapes and deliberate 4xx errors.
 - Data tier decision: Enforce required fields and sensible constraints in Mongoose schemas; preserve the idempotent, non-destructive seed behavior.
 - Activity tracking approach: Validate IDs and existing user/team references, then derive points from submitted minutes and store a timestamped activity.
-- Team management approach: Validate the name and persist submitted team details and member IDs.
+- Team management approach: Validate team details and member IDs, assign members to the new team, and remove transferred members from previous rosters. These writes are not transactional on the standalone MongoDB setup.
 - Leaderboard approach: Aggregate activity points by team and return descending totals with 1-based ranks.
 - Workout suggestions approach: Find the requested user, prioritize workouts matching their goal or recent activity, and include an explanatory reason.
 

@@ -81,7 +81,15 @@ export async function createTeam(input: unknown) {
     if (existingUsers !== memberIds.length) throw requestError(404, 'One or more team members were not found');
   }
 
-  return Team.create({ name: name.trim(), mascot: mascot.trim(), members: memberIds });
+  const team = await Team.create({ name: name.trim(), mascot: mascot.trim(), members: memberIds });
+  if (memberIds.length > 0) {
+    await Team.updateMany(
+      { _id: { $ne: team._id }, members: { $in: memberIds } },
+      { $pull: { members: { $in: memberIds } } },
+    );
+    await User.updateMany({ _id: { $in: memberIds } }, { $set: { team: team._id } });
+  }
+  return team;
 }
 
 export async function getLeaderboard() {

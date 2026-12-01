@@ -104,4 +104,3 @@ describe('OctoFit API contract', () => {
     expect(unknownResponse.status).toBeLessThan(500);
   });
 });
-

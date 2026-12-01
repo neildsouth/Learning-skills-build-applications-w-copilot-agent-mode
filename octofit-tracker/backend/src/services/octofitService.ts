@@ -74,7 +74,7 @@ export async function createTeam(input: unknown) {
     if (typeof member !== 'string' || !isObjectIdOrHexString(member)) {
       throw requestError(400, 'Members must be an array of valid user IDs');
     }
-    return member;
+    return member.toLowerCase();
   }))];
   if (memberIds.length > 0) {
     const existingUsers = await User.countDocuments({ _id: { $in: memberIds } });

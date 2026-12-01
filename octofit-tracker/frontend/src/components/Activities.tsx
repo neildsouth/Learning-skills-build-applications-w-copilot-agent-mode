@@ -1,11 +1,13 @@
 import { CapabilityCard } from './CapabilityCard.js';
+import { getJson } from '../api/client.js';
 import { useApiData } from '../hooks/useApiData.js';
 
 type Activity = { type: string; minutes: number; points: number };
 type ActivitiesResponse = { activities: Activity[] };
+const loadActivities = () => getJson<ActivitiesResponse>('/api/activities');
 
 export default function Activities() {
-  const { data, error, loading } = useApiData<ActivitiesResponse>('/api/activities');
+  const { data, error, loading } = useApiData(loadActivities);
   const activities = data?.activities ?? [];
 
   return (

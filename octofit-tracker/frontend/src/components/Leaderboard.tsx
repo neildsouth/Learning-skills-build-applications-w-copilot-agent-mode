@@ -1,11 +1,13 @@
 import { CapabilityCard } from './CapabilityCard.js';
+import { getJson } from '../api/client.js';
 import { useApiData } from '../hooks/useApiData.js';
 
 type LeaderboardEntry = { teamName: string; totalPoints: number; rank: number };
 type LeaderboardResponse = { leaderboard: LeaderboardEntry[] };
+const loadLeaderboard = () => getJson<LeaderboardResponse>('/api/leaderboard');
 
 export default function Leaderboard() {
-  const { data, error, loading } = useApiData<LeaderboardResponse>('/api/leaderboard');
+  const { data, error, loading } = useApiData(loadLeaderboard);
   const leaderboard = data?.leaderboard ?? [];
 
   return (
